@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10271f">
+  <meta name="description" content="Новогодняя рулетка добрых предсказаний для всей семьи — детей и родителей.">
+  <title>Новогодняя рулетка чудес</title>
+  <style>
+    :root {
+      --forest: #10271f;
+      --forest-2: #17372b;
+      --wine: #741e2b;
+      --wine-2: #9e3540;
+      --gold: #e7c77f;
+      --gold-light: #fff0c4;
+      --cream: #fff8e9;
+      --muted: #d7d0bc;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--forest); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(52, 94, 68, .62), transparent 48%),
+        radial-gradient(ellipse at 8% 72%, rgba(115, 29, 42, .24), transparent 38%),
+        radial-gradient(ellipse at 92% 78%, rgba(187, 145, 66, .12), transparent 34%),
+        linear-gradient(145deg, #0b1c17 0%, #142d23 48%, #0c201a 100%);
+      position: relative;
+      isolation: isolate;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    body::before {
+      opacity: .24;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff8db 99%, transparent),
+        radial-gradient(1px 1px at 76% 12%, #fff8db 99%, transparent),
+        radial-gradient(1.5px 1.5px at 88% 40%, #fff8db 99%, transparent),
+        radial-gradient(1px 1px at 23% 64%, #fff8db 99%, transparent),
+        radial-gradient(1px 1px at 66% 82%, #fff8db 99%, transparent),
+        radial-gradient(1px 1px at 42% 34%, #fff8db 99%, transparent);
+      background-size: 290px 260px;
+    }
+    body::after {
+      opacity: .15;
+      background: repeating-linear-gradient(118deg, transparent 0 70px, rgba(255,255,255,.025) 71px 72px, transparent 73px 145px);
+    }
+    .page {
+      width: min(100% - 30px, 900px);
+      margin: 0 auto;
+      padding: 28px 0 38px;
+      text-align: center;
+    }
+    .topline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 17px;
+      border: 1px solid rgba(231,199,127,.55);
+      border-radius: 999px;
+      color: var(--gold-light);
+      background: rgba(8, 24, 18, .42);
+      box-shadow: 0 0 24px rgba(231,199,127,.08), inset 0 0 15px rgba(231,199,127,.05);
+      font: 600 10px/1.2 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .topline .star { color: var(--gold); font-size: 13px; }
+    h1 {
+      margin: 19px 0 9px;
+      color: var(--gold-light);
+      font-size: clamp(36px, 7vw, 62px);
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: -.035em;
+      text-shadow: 0 3px 25px rgba(235,192,103,.2), 0 2px 2px rgba(0,0,0,.4);
+    }
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold);
+      font-size: .56em;
+      font-style: italic;
+      letter-spacing: .015em;
+    }
+    .intro {
+      max-width: 590px;
+      margin: 16px auto 23px;
+      color: #e4ddc9;
+      font: 15px/1.6 Arial, sans-serif;
+    }
+    .intro strong { color: var(--gold-light); font-weight: 600; }
+    .ornament-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 15px;
+      color: var(--gold);
+      opacity: .86;
+      font-size: 14px;
+      letter-spacing: .45em;
+    }
+    .ornament-row::before, .ornament-row::after {
+      content: "";
+      width: min(15vw, 105px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(231,199,127,.7));
+    }
+    .ornament-row::after { transform: scaleX(-1); }
+    .wheel-area { position: relative; width: min(83vw, 540px); margin: 0 auto; }
+    .wheel-halo {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(231,199,127,.18), rgba(231,199,127,.045) 58%, transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .wheel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      padding: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff0bd 0%, #a87936 15%, #f7dfa1 27%, #8b642e 43%, #f6df9e 58%, #a87936 77%, #fce9b2 100%);
+      box-shadow: 0 0 0 2px rgba(255,240,196,.42), 0 0 0 7px rgba(111,77,32,.62), 0 17px 48px rgba(0,0,0,.45), 0 0 34px rgba(231,199,127,.24);
+      transition: box-shadow .35s ease;
+    }
+    .wheel-frame::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255,248,220,.76);
+      border-radius: 50%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .wheel-frame::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255,244,205,.22);
+      border-radius: 50%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: rotate(0rad);
+      transform-origin: 50% 50%;
+      will-change: transform;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,.25));
+    }
+    .pointer {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      top: -19px;
+      width: 43px;
+      height: 53px;
+      transform: translateX(-50%);
+      transform-origin: 50% 13%;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,.45));
+    }
+    .pointer svg { width: 100%; height: 100%; overflow: visible; }
+    .wheel-area.is-spinning .pointer { animation: pointerTick .14s ease-in-out infinite alternate; }
+    .wheel-area.is-spinning .wheel-frame {
+      box-shadow: 0 0 0 2px rgba(255,240,196,.62), 0 0 0 7px rgba(111,77,32,.72), 0 17px 48px rgba(0,0,0,.45), 0 0 55px rgba(231,199,127,.42);
+    }
+    .wheel-area.is-spinning .wheel-halo { opacity: 1.45; }
+    .hub {
+      position: absolute;
+      z-index: 6;
+      top: 50%; left: 50%;
+      width: 23%;
+      min-width: 82px;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 2px solid #fff0c4;
+      border-radius: 50%;
+      color: #fff4d5;
+      background: radial-gradient(circle at 34% 26%, #a3424a, #70202e 68%, #4f1721 100%);
+      box-shadow: 0 0 0 4px rgba(124,82,35,.95), 0 0 0 6px rgba(255,231,171,.72), 0 5px 18px rgba(0,0,0,.5), inset 0 2px 5px rgba(255,255,255,.22);
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hub:hover { transform: translate(-50%, -50%) scale(1.06); filter: brightness(1.1); }
+    .hub:active { transform: translate(-50%, -50%) scale(.97); }
+    .hub:disabled { cursor: default; filter: saturate(.7); }
+    .hub-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: center;
+      font: 700 clamp(9px, 2.4vw, 12px)/1 Arial, sans-serif;
+      letter-spacing: .08em;
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    .hub-label .spark { color: var(--gold-light); font-size: 17px; line-height: 1; }
+    .instruction {
+      margin: 31px 0 0;
+      color: var(--gold-light);
+      font: 600 13px/1.4 Arial, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .hint {
+      margin: 8px 0 0;
+      color: rgba(235,229,210,.73);
+      font: 12px/1.5 Arial, sans-serif;
+    }
+    .footer {
+      margin-top: 29px;
+      color: rgba(229,219,194,.58);
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+    .footer .tiny-star { color: var(--gold); padding: 0 7px; }
+    button:focus-visible { outline: 3px solid #fff0c4; outline-offset: 5px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(3, 12, 9, .8);
+      backdrop-filter: blur(10px);
+    }
+    .modal.show { display: grid; animation: fadeIn .32s ease both; }
+    .result-card {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 500px);
+      padding: 39px 28px 27px;
+      overflow: hidden;
+      border: 1px solid rgba(247,220,157,.9);
+      border-radius: 23px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(178,132,62,.24), transparent 53%),
+        linear-gradient(145deg, #1d3b2e, #10271f 66%, #351922);
+      box-shadow: 0 22px 80px rgba(0,0,0,.58), inset 0 0 0 5px rgba(231,199,127,.07), 0 0 35px rgba(231,199,127,.18);
+      text-align: center;
+      animation: cardIn .62s cubic-bezier(.16,.84,.25,1.18) both;
+    }
+    .result-card::before, .result-card::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(231,199,127,.65);
+      font-size: 22px;
+      animation: starTwinkle 2.2s ease-in-out infinite alternate;
+    }
+    .result-card::before { top: 16px; left: 19px; }
+    .result-card::after { top: 16px; right: 19px; animation-delay: .6s; }
+    .card-shine {
+      position: absolute;
+      top: -40%; left: -45%;
+      width: 38%; height: 180%;
+      pointer-events: none;
+      transform: rotate(22deg);
+      background: linear-gradient(90deg, transparent, rgba(255,246,214,.12), transparent);
+      animation: cardShine 3.8s ease-in-out .2s infinite;
+    }
+    .result-kicker {
+      position: relative;
+      margin: 0 0 13px;
+      color: var(--gold);
+      font: 700 10px/1.3 Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .result-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 70px; height: 70px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(255,235,184,.75);
+      border-radius: 50%;
+      color: var(--gold-light);
+      background: radial-gradient(circle at 35% 25%, rgba(169,67,75,.9), rgba(91,26,38,.85));
+      box-shadow: 0 0 0 5px rgba(231,199,127,.08), 0 0 25px rgba(231,199,127,.23);
+      font-size: 32px;
+      animation: iconFloat 2.6s ease-in-out infinite;
+    }
+    .result-title {
+      position: relative;
+      margin: 0 0 13px;
+      color: var(--gold-light);
+      font-size: clamp(27px, 6vw, 36px);
+      font-weight: 500;
+    }
+    .result-text {
+      position: relative;
+      margin: 0 auto;
+      max-width: 400px;
+      color: #f3ead4;
+      font: 16px/1.7 Arial, sans-serif;
+    }
+    .result-blessing {
+      position: relative;
+      margin: 18px 0 23px;
+      color: #e9c982;
+      font-size: 15px;
+      font-style: italic;
+    }
+    .modal-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .action {
+      min-height: 44px;
+      padding: 12px 19px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: #281e13;
+      background: linear-gradient(135deg, #ffedb9, #d6ad61);
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
+      font: 700 11px/1 Arial, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .action:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .action.secondary { color: var(--gold-light); background: rgba(255,255,255,.05); box-shadow: none; }
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      z-index: 10;
+      pointer-events: none;
+      color: rgba(255,255,255,.8);
+      text-shadow: 0 0 9px rgba(255,255,255,.45);
+      animation: snowfall linear forwards;
+    }
+    .confetti {
+      position: fixed;
+      z-index: 2;
+      top: -15px;
+      pointer-events: none;
+      animation: confettiFall var(--duration) cubic-bezier(.2,.7,.5,1) forwards;
+    }
+    @keyframes pointerTick { from { transform: translateX(-50%) rotate(-5deg); } to { transform: translateX(-50%) rotate(5deg); } }
+    @keyframes snowfall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); opacity: .1; } }
+    @keyframes confettiFall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); opacity: .2; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(28px) scale(.88) rotateX(8deg); } to { opacity: 1; transform: translateY(0) scale(1) rotateX(0); } }
+    @keyframes iconFloat { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+    @keyframes starTwinkle { from { opacity: .45; transform: scale(.82) rotate(-8deg); } to { opacity: 1; transform: scale(1.2) rotate(12deg); } }
+    @keyframes cardShine { 0%,35% { left: -45%; } 75%,100% { left: 120%; } }
+    @media (max-width: 520px) {
+      .page { padding-top: 22px; }
+      .intro { font-size: 13px; margin-bottom: 19px; }
+      .wheel-area { width: min(86vw, 430px); }
+      .wheel-frame { padding: 7px; }
+      .pointer { top: -16px; width: 36px; height: 47px; }
+      .instruction { margin-top: 27px; font-size: 11px; }
+      .result-card { padding: 35px 20px 23px; }
+      .result-text { font-size: 14px; }
+      .action { flex: 1 1 150px; }
+    }
+    @media (max-width: 360px) {
+      .page { width: min(100% - 22px, 900px); }
+      .wheel-area { width: min(88vw, 430px); }
+      .topline { font-size: 9px; letter-spacing: .14em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake, .confetti { display: none !important; }
+      .pointer, .result-card::before, .result-card::after, .result-icon, .card-shine { animation-duration: .5s !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span class="star">✧</span> волшебство начинается здесь <span class="star">✧</span></div>
+    <h1>Новогодняя <span>рулетка чудес</span></h1>
+    <p class="intro">Впереди — целый год возможностей, улыбок и маленьких чудес. <strong>Крутите колесо</strong> и узнайте, какой добрый сюрприз приготовил для вас Новый год!</p>
+    <div class="ornament-row" aria-hidden="true">✦ ❄ ✦</div>
+
+    <section class="wheel-area" id="wheelArea" aria-label="Новогодняя рулетка с предсказаниями">
+      <div class="wheel-halo"></div>
+      <div class="pointer" aria-hidden="true">
+        <svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 55 4 9 Q24 -1 44 9Z" fill="#8b632f" stroke="#fff0c4" stroke-width="2"/>
+          <path d="M24 48 9 12 Q24 5 39 12Z" fill="#f7dfa0"/>
+          <circle cx="24" cy="12" r="4" fill="#fff7db"/>
+        </svg>
+      </div>
+      <div class="wheel-frame">
+        <canvas id="wheel" width="800" height="800" aria-label="Колесо из шестнадцати категорий предсказаний"></canvas>
+      </div>
+      <button class="hub" id="spinButton" type="button" aria-label="Крутить новогоднюю рулетку">
+        <span class="hub-label"><span class="spark">✧</span><span id="hubText">КРУТИТЬ</span><span>✧</span></span>
+      </button>
+    </section>
+
+    <p class="instruction" id="instruction">Нажмите на золотую кнопку</p>
+    <p class="hint">48 добрых предсказаний для детей, родителей и всей семьи ✨</p>
+    <div class="footer"><span class="tiny-star">✦</span> С теплом и верой в чудеса <span class="tiny-star">✦</span></div>
+  </main>
+
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
+    <section class="result-card">
+      <div class="card-shine" aria-hidden="true"></div>
+      <p class="result-kicker">ваше предсказание на новый год</p>
+      <div class="result-icon" id="resultIcon" aria-hidden="true">✨</div>
+      <h2 class="result-title" id="resultTitle">Время чудес!</h2>
+      <p class="result-text" id="resultText"></p>
+      <p class="result-blessing">Пусть всё хорошее обязательно сбудется!</p>
+      <div class="modal-actions">
+        <button class="action" id="againButton" type="button">Крутить ещё раз</button>
+        <button class="action secondary" id="shareButton" type="button">Поделиться</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // В колесе 16 секторов-категорий; в каждой категории спрятано по 3 варианта.
+    // Поэтому вариантов предсказаний 48, а надписи на самом колесе остаются короткими и читаемыми.
+    const categories = [
+      { label: "Удача", colors: ["#174533", "#762733"], items: [
+        { title: "Год счастливых возможностей", icon: "🍀", text: "В новом году перед тобой откроются приятные возможности. Замечай их, смело пробуй новое и не забывай: иногда удача начинается с маленького шага." },
+        { title: "Зелёный свет мечтам", icon: "🌟", text: "То, о чём ты давно думал(а), может стать ближе. Выбери одну мечту и сделай для неё первый шаг — пусть год начнётся с вдохновения!" },
+        { title: "Удачные совпадения", icon: "🎯", text: "Тебя ждут приятные встречи, добрые новости и совпадения, которые вовремя поднимут настроение. Будь открыт(а) хорошему!" }
+      ]},
+      { label: "Дружба", colors: ["#1d513d", "#8a2938"], items: [
+        { title: "Новые друзья", icon: "🤝", text: "В этом году может появиться человек, с которым будет легко смеяться, интересно разговаривать и здорово проводить время. Не стесняйся знакомиться!" },
+        { title: "Дружба крепнет", icon: "💞", text: "Одна из твоих дружб станет ещё теплее. Совместные приключения и искренние разговоры подарят много приятных воспоминаний." },
+        { title: "Добрые встречи", icon: "😊", text: "Год принесёт встречи с людьми, после которых на душе становится светлее. Иногда даже короткий разговор способен стать началом чего-то хорошего." }
+      ]},
+      { label: "Семья", colors: ["#24543f", "#7b2733"], items: [
+        { title: "Год семейного тепла", icon: "🏡", text: "Впереди больше уютных вечеров, душевных разговоров и общих радостных моментов. Самые ценные сокровища будут рядом — за одним столом." },
+        { title: "Новая семейная традиция", icon: "🕯️", text: "В вашей семье появится милая традиция: особенный завтрак, вечер настольных игр или прогулка выходного дня. Она станет поводом чаще быть вместе." },
+        { title: "Время быть рядом", icon: "❤️", text: "Год напомнит, как много значат простые вещи: обниматься, разговаривать, помогать и смеяться вместе. Пусть дома всегда будет место для тепла." }
+      ]},
+      { label: "Успех", colors: ["#164331", "#963440"], items: [
+        { title: "Большая маленькая победа", icon: "🏆", text: "Ты справишься с делом, которое раньше казалось трудным. Не сравнивай себя с другими: каждый твой шаг вперёд уже заслуживает гордости." },
+        { title: "Год стараний и наград", icon: "🥇", text: "Терпение и старания принесут заметный результат. Продолжай двигаться в своём темпе — твои усилия обязательно не пропадут даром." },
+        { title: "Смелый шаг", icon: "🚀", text: "В новом году у тебя хватит смелости попробовать то, на что раньше не решался(ась). Пусть любопытство окажется сильнее сомнений!" }
+      ]},
+      { label: "Мечты", colors: ["#1c4a38", "#70232f"], items: [
+        { title: "Мечта становится ближе", icon: "🌠", text: "Одна важная мечта начнёт приближаться к реальности. Загадай её, поверь в себя и разбей большую цель на маленькие шаги." },
+        { title: "Время загадывать", icon: "✨", text: "В этом году особенно важно не забывать о своих желаниях. Запиши три мечты и выбери одну, которой подаришь немного времени уже сейчас." },
+        { title: "Желание в пути", icon: "🪄", text: "То, что сегодня кажется далёким, постепенно может стать частью твоей жизни. Сохраняй надежду и замечай маленькие перемены к лучшему." }
+      ]},
+      { label: "Здоровье", colors: ["#255640", "#842d39"], items: [
+        { title: "Больше сил и бодрости", icon: "🌿", text: "Пусть в новом году будет много энергии для прогулок, игр, любимых занятий и новых открытий. Не забывай отдыхать и беречь себя." },
+        { title: "Год заботы о себе", icon: "☀️", text: "Ты найдёшь приятный способ заботиться о себе: больше двигаться, высыпаться или чаще бывать на свежем воздухе. Маленькие привычки творят большое добро." },
+        { title: "Энергия для радости", icon: "🍊", text: "Впереди много дней, когда захочется действовать, учиться, гулять и пробовать новое. Пусть бодрость и хорошее настроение будут твоими спутниками." }
+      ]},
+      { label: "Подарки", colors: ["#174533", "#762733"], items: [
+        { title: "Неожиданный сюрприз", icon: "🎁", text: "Вас ждёт приятный сюрприз — возможно, подарок, неожиданное приглашение или доброе известие. Самое интересное порой приходит без предупреждения!" },
+        { title: "Подарок от жизни", icon: "🎀", text: "Новый год приготовил для тебя что-то радостное. Это может быть вещь, впечатление или возможность, которую захочется запомнить надолго." },
+        { title: "Добрая весть", icon: "💌", text: "Одна новость заставит тебя улыбнуться. Поделись этой радостью с близкими — хорошие моменты становятся ещё лучше, когда переживаешь их вместе." }
+      ]},
+      { label: "Поездки", colors: ["#1d513d", "#8a2938"], items: [
+        { title: "Новые маршруты", icon: "🧳", text: "Впереди новые места и красивые виды. Даже небольшая поездка или прогулка по незнакомой улице может превратиться в настоящее приключение." },
+        { title: "Маленькое приключение", icon: "🗺️", text: "Вас ждёт день, который захочется вспоминать: семейная вылазка, поездка или спонтанная прогулка. Главное — взять с собой хорошее настроение!" },
+        { title: "Впечатления надолго", icon: "📸", text: "В новом году появится повод сделать фотографии, которые будут согревать душу. Пусть в альбоме станет больше счастливых моментов." }
+      ]},
+      { label: "Знания", colors: ["#24543f", "#7b2733"], items: [
+        { title: "Любопытный год", icon: "🔭", text: "Ты узнаешь что-то удивительное и обнаружишь, что умеешь гораздо больше, чем думал(а). Задавай вопросы — любопытство открывает двери." },
+        { title: "Открытие года", icon: "📚", text: "Одна новая тема, книга или идея по-настоящему тебя увлечёт. Учиться может быть интересно, особенно когда находишь то, что нравится именно тебе." },
+        { title: "Умение удивлять", icon: "💡", text: "Ты освоишь навык, который сначала покажется непростым, а потом будет получаться всё лучше. Не бойся быть новичком — так начинаются открытия." }
+      ]},
+      { label: "Творчество", colors: ["#164331", "#963440"], items: [
+        { title: "Время вдохновения", icon: "🎨", text: "В голове появится удивительная идея, а в душе — желание творить. Рисуй, сочиняй, создавай поделки вместе с близкими и не бойся показывать миру свои таланты." },
+        { title: "Талант раскрывается", icon: "🎭", text: "Ты найдёшь новый способ выразить себя: через рисунок, музыку, танец, рукоделие или интересный проект. Дай своему таланту немного свободы!" },
+        { title: "Идеи в действии", icon: "🪡", text: "Одна из твоих задумок перестанет быть просто мечтой и превратится в настоящий маленький проект. Начни с простого — и пусть получится красиво!" }
+      ]},
+      { label: "Улыбки", colors: ["#1c4a38", "#70232f"], items: [
+        { title: "Смех в доме", icon: "🎈", text: "В этом году будет немало поводов посмеяться от души. Пусть дома звучат шутки, весёлые истории и счастливые голоса." },
+        { title: "Радость в мелочах", icon: "🌼", text: "Ты научишься замечать маленькие радости: вкусный завтрак, солнечный день, доброе сообщение или любимую песню. Из них складывается счастье." },
+        { title: "Больше поводов улыбаться", icon: "😄", text: "Пусть хороших моментов будет больше, чем поводов для грусти. А твоя улыбка не раз подарит хорошее настроение кому-то рядом." }
+      ]},
+      { label: "Тепло", colors: ["#255640", "#842d39"], items: [
+        { title: "Добрые слова", icon: "💛", text: "В новом году ты услышишь важные и тёплые слова. Не забывай и сам(а) говорить близким, как много они для тебя значат." },
+        { title: "Сердце подскажет", icon: "🧡", text: "Твоя доброта поможет сделать чей-то день лучше. Иногда достаточно выслушать, поддержать или просто побыть рядом." },
+        { title: "Год добрых поступков", icon: "🕊️", text: "У тебя будет много возможностей подарить кому-то заботу. И, возможно, именно один маленький добрый поступок станет самым ярким воспоминанием года." }
+      ]},
+      { label: "Хобби", colors: ["#174533", "#762733"], items: [
+        { title: "Новое увлечение", icon: "🧩", text: "В твоей жизни появится занятие, которое будет радовать и вдохновлять. Позволь себе пробовать разное — иногда любимое дело находится неожиданно." },
+        { title: "Время для себя", icon: "🎧", text: "Ты найдёшь больше времени на то, что по-настоящему нравится. Пусть в расписании будет место не только для обязанностей, но и для удовольствия." },
+        { title: "Ловкость и мастерство", icon: "🎯", text: "То, чем ты любишь заниматься, станет получаться ещё лучше. Практика, терпение и удовольствие от процесса приведут к красивому результату." }
+      ]},
+      { label: "Отдых", colors: ["#1d513d", "#8a2938"], items: [
+        { title: "Время перезагрузки", icon: "☕", text: "В новом году найдётся время выдохнуть, отдохнуть и восстановить силы. Помни: пауза — это тоже важная часть большого пути." },
+        { title: "Спокойные и светлые дни", icon: "❄️", text: "Пусть в суете будет больше тихих минут: любимая книга, прогулка, чашка чая и разговор без спешки. Иногда именно это и есть настоящее счастье." },
+        { title: "Баланс и гармония", icon: "⚖️", text: "Ты научишься лучше распределять силы между делами, отдыхом и близкими. Пусть каждый день оставляет место для чего-то приятного." }
+      ]},
+      { label: "Достаток", colors: ["#24543f", "#7b2733"], items: [
+        { title: "Богатство приятных мгновений", icon: "✨", text: "Самым большим богатством станут впечатления, забота близких и время вместе. Пусть в новом году будет много того, что нельзя купить, но можно бережно хранить в сердце." },
+        { title: "Удачный год", icon: "🌾", text: "Твои старания принесут хорошие плоды. Пусть в доме будет достаток, в делах — ясность, а в сердце — благодарность за то, что уже есть." },
+        { title: "Время возможностей", icon: "💎", text: "Перед тобой откроются новые пути для роста и интересных начинаний. Выбирай то, что приносит пользу и радость, и не забывай делиться успехом." }
+      ]},
+      { label: "Чудо", colors: ["#164331", "#963440"], items: [
+        { title: "Волшебный момент", icon: "🪄", text: "В новом году случится момент, когда захочется остановиться и сказать: «Как же хорошо!» Будь внимателен(на) — чудеса часто прячутся в обычных днях." },
+        { title: "Неожиданная радость", icon: "🌟", text: "Тебя порадует что-то, чего ты совсем не ожидал(а): доброе сообщение, встреча или маленькое исполнение желания. Пусть таких мгновений будет много!" },
+        { title: "Самый светлый день", icon: "🎆", text: "Один из дней нового года запомнится особенным теплом и радостью. Сохрани это чувство и возвращайся к нему, когда захочется немного волшебства." }
+      ]}
+    ];
+
+    const canvas = document.getElementById('wheel');
+    const ctx = canvas.getContext('2d');
+    const spinButton = document.getElementById('spinButton');
+    const hubText = document.getElementById('hubText');
+    const wheelArea = document.getElementById('wheelArea');
+    const instruction = document.getElementById('instruction');
+    const modal = document.getElementById('resultModal');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultText = document.getElementById('resultText');
+    const resultIcon = document.getElementById('resultIcon');
+    const againButton = document.getElementById('againButton');
+    const shareButton = document.getElementById('shareButton');
+    const TAU = Math.PI * 2;
+    const slice = TAU / categories.length;
+    const colors = ["#174533", "#762733", "#1d513d", "#8a2938", "#24543f", "#7b2733", "#164331", "#963440", "#1c4a38", "#70232f", "#255640", "#842d39"];
+    let rotation = 0;
+    let spinning = false;
+    let selectedPrediction = null;
+    let animationFrame = 0;
+
+    function drawWheel() {
+      const size = canvas.width;
+      const center = size / 2;
+      const radius = size / 2 - 8;
+      ctx.clearRect(0, 0, size, size);
+      categories.forEach((item, index) => {
+        const start = -Math.PI / 2 + index * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#e5c57f';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(center, center, radius - 14, start + .012, end - .012);
+        ctx.strokeStyle = 'rgba(255,239,190,.18)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Подпись короткая и рассчитывает размер шрифта по длине — буквы не наезжают друг на друга.
+        const middle = start + slice / 2;
+        const textRadius = radius * .665;
+        const textX = center + Math.cos(middle) * textRadius;
+        const textY = center + Math.sin(middle) * textRadius;
+        ctx.save();
+        // Сначала переносим начало координат в центр подписи, а уже потом разворачиваем её.
+        // Это важно: иначе поворот на 180° перемещает надпись в противоположный сектор.
+        ctx.translate(textX, textY);
+        const textAngle = Math.cos(middle) < 0 ? middle + Math.PI : middle;
+        ctx.rotate(textAngle);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fff2cf';
+        ctx.shadowColor = 'rgba(0,0,0,.65)';
+        ctx.shadowBlur = 7;
+        const fontSize = Math.max(19, 27 - Math.max(0, item.label.length - 5) * 1.35);
+        ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+        ctx.fillText(item.label, 0, 0, 126);
+        ctx.restore();
+      });
+
+      // Центральный медальон — прорисовывается поверх секторов.
+      ctx.beginPath();
+      ctx.arc(center, center, radius * .19, 0, TAU);
+      const hubGradient = ctx.createRadialGradient(center - 18, center - 24, 8, center, center, radius * .2);
+      hubGradient.addColorStop(0, '#b14d55');
+      hubGradient.addColorStop(.68, '#762733');
+      hubGradient.addColorStop(1, '#4f1721');
+      ctx.fillStyle = hubGradient;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#fff0c4';
+      ctx.stroke();
+
+      // Золотые заклёпки по внешнему ободу.
+      for (let i = 0; i < 32; i++) {
+        const a = i * TAU / 32;
+        const x = center + Math.cos(a) * (radius - 23);
+        const y = center + Math.sin(a) * (radius - 23);
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, TAU);
+        ctx.fillStyle = '#fff0c4';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x - 1, y - 1, 1.5, 0, TAU);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+      }
+    }
+
+    function createSnow() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = Math.random() > .5 ? '❄' : '✧';
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${9 + Math.random() * 13}px`;
+      flake.style.opacity = `${.3 + Math.random() * .55}`;
+      flake.style.setProperty('--drift', `${-60 + Math.random() * 120}px`);
+      flake.style.animationDuration = `${8 + Math.random() * 9}s`;
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), 18000);
+    }
+
+    function celebrate() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const pieces = ['✦', '✧', '❄', '●', '◆', '✺'];
+      for (let i = 0; i < 96; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti';
+        bit.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+        bit.style.left = `${Math.random() * 100}vw`;
+        bit.style.color = ['#f5d98d', '#fff0c4', '#b84b55', '#79a88a', '#ffffff'][Math.floor(Math.random() * 5)];
+        bit.style.fontSize = `${9 + Math.random() * 15}px`;
+        bit.style.setProperty('--drift', `${-110 + Math.random() * 220}px`);
+        bit.style.setProperty('--spin', `${180 + Math.random() * 720}deg`);
+        bit.style.setProperty('--duration', `${2.5 + Math.random() * 2.5}s`);
+        modal.appendChild(bit);
+        setTimeout(() => bit.remove(), 5500);
+      }
+    }
+
+    function showResult(categoryIndex, prediction) {
+      selectedPrediction = { ...prediction, category: categories[categoryIndex].label };
+      resultTitle.textContent = prediction.title;
+      resultText.textContent = prediction.text;
+      resultIcon.textContent = prediction.icon;
+      modal.classList.remove('show');
+      // Перезапуск анимации карточки при каждом новом результате.
+      void modal.offsetWidth;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      instruction.textContent = 'Ваше новогоднее чудо уже найдено!';
+      celebrate();
+      againButton.focus({ preventScroll: true });
+    }
+
+    function normalizeAngle(value) {
+      return ((value % TAU) + TAU) % TAU;
+    }
+
+    function spin() {
+      if (spinning) return;
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      spinning = true;
+      spinButton.disabled = true;
+      hubText.textContent = 'УДАЧИ!';
+      wheelArea.classList.add('is-spinning');
+      instruction.textContent = 'Колесо выбирает ваше предсказание…';
+
+      const categoryIndex = Math.floor(Math.random() * categories.length);
+      const options = categories[categoryIndex].items;
+      const prediction = options[Math.floor(Math.random() * options.length)];
+
+      // Указатель стоит сверху. Доводим середину выбранного сектора точно под него.
+      const desiredModulo = normalizeAngle(-(categoryIndex + .5) * slice);
+      const currentModulo = normalizeAngle(rotation);
+      const delta = normalizeAngle(desiredModulo - currentModulo);
+      const turns = 7 + Math.floor(Math.random() * 3);
+      const startRotation = rotation;
+      const targetRotation = rotation + turns * TAU + delta;
+      const startTime = performance.now();
+      const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 2300 : 5600;
+
+      cancelAnimationFrame(animationFrame);
+      function animateWheel(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        // Плавное замедление к выбранному сектору; вращение идёт через requestAnimationFrame,
+        // поэтому не зависит от поддержки CSS transition у конкретного браузера.
+        const eased = 1 - Math.pow(1 - progress, 4.2);
+        rotation = startRotation + (targetRotation - startRotation) * eased;
+        canvas.style.transform = `rotate(${rotation}rad)`;
+        if (progress < 1) {
+          animationFrame = requestAnimationFrame(animateWheel);
+        } else {
+          rotation = targetRotation;
+          canvas.style.transform = `rotate(${rotation}rad)`;
+          finishSpin(categoryIndex, prediction);
+        }
+      }
+      animationFrame = requestAnimationFrame(animateWheel);
+    }
+
+    function finishSpin(categoryIndex, prediction) {
+      if (!spinning) return;
+      spinning = false;
+      wheelArea.classList.remove('is-spinning');
+      spinButton.disabled = false;
+      hubText.textContent = 'ЕЩЁ РАЗ';
+      showResult(categoryIndex, prediction);
+    }
+
+    function closeResult() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      instruction.textContent = 'Нажмите на золотую кнопку';
+      spinButton.focus({ preventScroll: true });
+    }
+
+    spinButton.addEventListener('click', spin);
+    againButton.addEventListener('click', () => { closeResult(); spin(); });
+    modal.addEventListener('click', (event) => { if (event.target === modal) closeResult(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && modal.classList.contains('show')) closeResult(); });
+    shareButton.addEventListener('click', async () => {
+      if (!selectedPrediction) return;
+      const message = `✨ Моё новогоднее предсказание — ${selectedPrediction.category}: «${selectedPrediction.title}»\n${selectedPrediction.text}\n\nПусть всё хорошее обязательно сбудется!`;
+      try {
+        if (navigator.share) await navigator.share({ title: 'Новогоднее предсказание', text: message });
+        else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(message);
+          shareButton.textContent = 'Скопировано!';
+          setTimeout(() => shareButton.textContent = 'Поделиться', 1800);
+        } else {
+          window.prompt('Скопируйте своё предсказание:', message);
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') console.warn('Не удалось поделиться предсказанием:', error);
+      }
+    });
+
+    drawWheel();
+    for (let i = 0; i < 13; i++) setTimeout(createSnow, i * 650);
+    setInterval(createSnow, 1900);
+  </script>
+</body>
+</html>
